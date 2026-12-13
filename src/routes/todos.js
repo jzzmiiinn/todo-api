@@ -12,7 +12,6 @@ let todos = [
 
 let nextId = 2;
 
-// GET /todos - Get all todos or filter by completion
 router.get("/", (req, res) => {
   const { done } = req.query;
 
@@ -31,7 +30,6 @@ router.get("/", (req, res) => {
   res.status(200).json(todos);
 });
 
-// GET /todos/:id - Get one todo
 router.get("/:id", (req, res) => {
   const id = Number(req.params.id);
 
@@ -46,7 +44,6 @@ router.get("/:id", (req, res) => {
   res.status(200).json(todo);
 });
 
-// POST /todos - Create a todo
 router.post("/", (req, res) => {
   const title = req.body?.title;
 
@@ -75,7 +72,6 @@ router.post("/", (req, res) => {
   res.status(201).json(todo);
 });
 
-// PATCH /todos/:id - Update a todo
 router.patch("/:id", (req, res) => {
   const id = Number(req.params.id);
 
@@ -120,7 +116,6 @@ router.patch("/:id", (req, res) => {
   res.status(200).json(todo);
 });
 
-// DELETE /todos/:id - Delete a todo
 router.delete("/:id", (req, res) => {
   const id = Number(req.params.id);
 
